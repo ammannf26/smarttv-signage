@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ammann Forex Bureau</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #0f172a; 
+            color: #c5a059; /* Set default body text to premium golden */
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            overflow: hidden; 
+            height: 100vh; 
+            display: flex;
+            flex-direction: column;
+        }
+        /* Premium Branded Header Banner */
+        .header-banner {
+            background: #1e293b;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #c5a059; /* Matching Gold Accent Line */
+            height: 110px;
+        }
+        .branding-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .brand-logo {
+            height: 70px; 
+            width: auto;
+            object-fit: contain;
+        }
+        .branding h1 { font-size: 2.8rem; letter-spacing: 1px; color: #c5a059; }
+        .branding p { font-size: 1.3rem; color: #c5a059; font-weight: bold; opacity: 0.8; }
+        
+        /* Live Digital Clock Widget */
+        .clock-widget {
+            text-align: right;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid #c5a059;
+        }
+        #live-date { font-size: 1.1rem; color: #c5a059; font-weight: bold; margin-bottom: 2px; opacity: 0.8; }
+        #live-time { font-size: 2rem; color: #c5a059; font-weight: bold; font-family: monospace; }
+
+        /* Container for Content */
+        .slide-container {
+            height: calc(100vh - 170px);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0px; 
+        }
+        .slide { display: none; width: 100%; height: 100%; text-align: center; flex-direction: column; justify-content: center; }
+        .active { display: flex; }
+        
+        /* FULLSCREEN MAXIMIZED TABLE LAYOUT */
+        table { 
+            width: 100%; 
+            height: 100%; 
+            border-collapse: collapse; 
+            font-size: 2.3rem; 
+        }
+        th { 
+            background-color: #1e293b; 
+            color: #c5a059; 
+            border: 2px solid #334155; 
+            letter-spacing: 2px;
+            font-size: 2.5rem;
+            height: 12%; 
+        }
+        td { 
+            border: 2px solid #334155; 
+            background-color: #1e293b; 
+            font-weight: bold;
+        }
+        .currency { color: #c5a059; text-align: center; letter-spacing: 1px; font-size: 2.6rem; }
+        .buy { color: #4ade80; text-align: center; font-size: 2.6rem; }
+        .sell { color: #f87171; text-align: center; font-size: 2.6rem; }
+        
+        /* New Branded Commercial Ad Style */
+        .promo-highlight { font-size: 5rem; color: #c5a059; margin-bottom: 35px; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; }
+        .promo-body { font-size: 3.5rem; color: #c5a059; line-height: 1.6; margin-bottom: 40px; font-weight: 600; padding: 0 60px; }
+        .promo-locations { display: inline-block; background-color: #1e293b; padding: 20px 45px; border-radius: 50px; border: 2px solid #c5a059; font-size: 2.6rem; color: #c5a059; font-weight: bold; }
+        
+        /* Corporate Mission/Vision Layout */
+        .corporate-split { display: flex; justify-content: space-between; gap: 40px; text-align: left; width: 100%; padding: 0 40px; }
+        .corp-box { flex: 1; background: #1e293b; padding: 45px; border-radius: 12px; border-left: 8px solid #c5a059; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); }
+        .corp-box h2 { font-size: 3.5rem; color: #c5a059; margin-bottom: 20px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
+        .corp-box p { font-size: 2.2rem; color: #c5a059; line-height: 1.7; font-weight: 400; opacity: 0.9; }
+        
+        /* Clean Minimalist Footer Banner with Branding Statement */
+        .footer { 
+            width: 100%; 
+            background: #1e293b; 
+            color: #c5a059; 
+            opacity: 0.8;
+            font-size: 1.5rem; 
+            text-align: center; 
+            padding: 15px 0; 
+            border-top: 2px solid #334155; 
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .footer span.brand-text { color: #c5a059; font-weight: bold; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- Static Branded Header with Live Clock -->
+    <div class="header-banner">
+        <div class="branding-container">
+            <img class="brand-logo" src="/static/logo.png" alt="Ammann Logo">
+            <div class="branding">
+                <h1>AMMANN FOREX BUREAU</h1>
+                <p>Your Trusted Currency Exchange Partner</p>
+            </div>
+        </div>
+        <div class="clock-widget">
+            <div id="live-date">--/--/----</div>
+            <div id="live-time">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <!-- Slide 1: FULLSCREEN STRETCHED RATES TABLE -->
+        <div class="slide active">
+            <table>
+                <tr>
+                    <th>CURRENCY</th>
+                    <th>BUYING RATE</th>
+                    <th>SELLING RATE</th>
+                </tr>
+                <tr>
+                    <td class="currency">USD</td>
+                    <td class="buy">{{ rates.USD_BUY }}</td>
+                    <td class="sell">{{ rates.USD_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">EUR</td>
+                    <td class="buy">{{ rates.EUR_BUY }}</td>
+                    <td class="sell">{{ rates.EUR_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">GBP</td>
+                    <td class="buy">{{ rates.GBP_BUY }}</td>
+                    <td class="sell">{{ rates.GBP_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">AED</td>
+                    <td class="buy">{{ rates.AED_BUY }}</td>
+                    <td class="sell">{{ rates.AED_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">SAR</td>
+                    <td class="buy">{{ rates.SAR_BUY }}</td>
+                    <td class="sell">{{ rates.SAR_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">CHF</td>
+                    <td class="buy">{{ rates.CHF_BUY }}</td>
+                    <td class="sell">{{ rates.CHF_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">CNY</td>
+                    <td class="buy">{{ rates.CNY_BUY }}</td>
+                    <td class="sell">{{ rates.CNY_SELL }}</td>
+                </tr>
+                <tr>
+                    <td class="currency">CAD</td>
+                    <td class="buy">{{ rates.CAD_BUY }}</td>
+                    <td class="sell">{{ rates.CAD_SELL }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 2: Golden Promotional Advertisement -->
+        <div class="slide">
+            <h2 class="promo-highlight">Your Money. Safely Converted. Fully Trusted.</h2>
+            <p class="promo-body">
+                "Your Global Journey Starts Instantly Here."
+            </p>
+            <div class="promo-locations">
+                📍 Find us at: Bole, Beherawi & Bahirdar • Open 6 days a week
+            </div>
+        </div>
+
+        <!-- Slide 3: Brand Vision & Mission Statements -->
+        <div class="slide">
+            <div class="corporate-split">
+                <div class="corp-box">
+                    <h2>🎯 Vision</h2>
+                    <p>"To be the country’s most trusted and efficient independent forex partner, Empowering Ethiopia’s Global Connectivity through Seamless Currency Exchange."</p>
+                </div>
+                <div class="corp-box">
+                    <h2>🚀 Mission</h2>
+                    <p>"We are committed to deliver superior value to our customers through seamless and secure currency exchange, leveraging cutting-edge technology and optimized operations while maintaining the highest standards of financial integrity and professional excellence."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updated Footer with Copyright & Powered By Statement -->
+    <div class="footer">
+        <div>Rates are subject to market changes • © 2026 Powered by <span class="brand-text">Ammann Forex Bureau</span></div>
+    </div>
+
+    <script>
+        let slides = document.querySelectorAll('.slide');
+        let current = 0;
+        setInterval(function() {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }, 9000);
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('live-time').textContent = hours + ':' + minutes + ':' + seconds;
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
